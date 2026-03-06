@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+<body>
+<div id="navbar"></div>
+
+<script>
+    fetch('/frontHeader.html')
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById('navbar').innerHTML = data;
+
+        // Load Bootstrap JS AFTER navbar is injected
+        const jq = document.createElement('script');
+        jq.src = "https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js";
+        document.body.appendChild(jq);
+
+        const bs = document.createElement('script');
+        bs.src = "https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js";
+        document.body.appendChild(bs);
+      });
+</script>
+
+<br>
+<br>
+<!-- ===== IMPORTS HERO SECTION ===== -->
+<section class="imports-hero">
+    <div class="container text-center">
+        <h1>Our Imports</h1>
+        <p>
+            Bluewind Exports sources premium-quality products from trusted global suppliers,
+            ensuring reliability, quality assurance, and timely delivery to Indian markets.
+        </p>
+    </div>
+</section>
+
+<!-- ===== IMPORT PRODUCTS SECTION ===== -->
+<section class="import-products">
+    <div class="container">
+
+        <div class="row text-center">
+
+            <!-- TEXTILES -->
+            <div class="col-md-4 mb-4">
+                <div class="import-card">
+                    <h3>Textiles</h3>
+                    <p>
+                        We import high-quality fabrics, finished textiles, and raw materials
+                        used in fashion, home furnishing, and industrial applications.
+                    </p>
+                    <a href="/textiles" class="import-btn">View Textiles</a>
+                </div>
+            </div>
+
+            <!-- AGRICULTURAL EQUIPMENT -->
+            <div class="col-md-4 mb-4">
+                <div class="import-card">
+                    <h3>Agricultural Equipment</h3>
+                    <p>
+                        Advanced agricultural machinery and tools designed to improve
+                        productivity, efficiency, and sustainability in farming operations.
+                    </p>
+                    <a href="/agriculture" class="import-btn">View Equipment</a>
+                </div>
+            </div>
+
+            <!-- FURNITURE -->
+            <div class="col-md-4 mb-4">
+                <div class="import-card">
+                    <h3>Furniture</h3>
+                    <p>
+                        Modern and classic furniture solutions for residential, commercial,
+                        and hospitality sectors sourced from global manufacturers.
+                    </p>
+                    <a href="/furniture" class="import-btn">View Furniture</a>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<div id="footer"></div>
+
+<script>
+    fetch('/frontFooter.html')
+      .then(res => res.text())
+      .then(html => document.getElementById('footer').innerHTML = html);
+</script>
+</body>
+</html>
